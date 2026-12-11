@@ -1,0 +1,42 @@
+:root{--s-ink:#1b1f3b;--s-mut:#5d6385;--s-bg:#f4f5fb;--s-acc:#5b4bdb;--s-acc2:#4638b8;--s-line:#e3e5f2}
+*{box-sizing:border-box}body{margin:0}
+.s-root{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;color:var(--s-ink);background:var(--s-bg);min-height:100vh;padding:24px 16px 48px;max-width:960px;margin:0 auto;line-height:1.6;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.s-root>*{min-width:0}
+.s-root h1,.s-root h2,.s-root p{margin:0}
+.s-head h1{font-size:clamp(26px,6vw,38px)}.s-head p{color:var(--s-mut);margin-top:4px}
+.s-timer,.s-tasks{background:#fff;border:1px solid var(--s-line);border-radius:20px;padding:20px}
+.s-modes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.s-mode{flex:none;font:inherit;font-size:14px;border:1px solid var(--s-line);background:#fff;color:var(--s-ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.s-mode[aria-pressed=true]{background:var(--s-acc);border-color:var(--s-acc);color:#fff}
+.s-dial{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:18px auto 6px}
+.s-ring{width:100%;height:100%}.s-ring-bg{fill:none;stroke:var(--s-line);stroke-width:10}
+.s-ring-fg{fill:none;stroke:var(--s-acc);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.s-time{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(40px,12vw,56px);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.s-now{text-align:center;color:var(--s-mut);font-size:15px;margin:8px 0 14px}.s-now strong{color:var(--s-ink)}
+.s-actions{display:flex;gap:10px;justify-content:center}
+.s-btn{font:inherit;font-weight:600;border:1px solid var(--s-line);background:#fff;color:var(--s-ink);border-radius:12px;padding:10px 22px;min-height:44px;cursor:pointer}
+.s-btn:disabled{opacity:.45;cursor:not-allowed}
+.s-primary{background:var(--s-acc);border-color:var(--s-acc);color:#fff}.s-primary:hover:not(:disabled){background:var(--s-acc2)}
+.s-small{padding:6px 14px;font-size:14px;min-height:40px}.s-small[aria-pressed=true]{background:#ece9ff;border-color:var(--s-acc);color:var(--s-acc2)}
+.s-msg{text-align:center;min-height:1.6em;margin-top:10px;color:var(--s-acc2);font-weight:600}
+.s-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.s-stats div{background:#fff;border:1px solid var(--s-line);border-radius:16px;padding:14px 8px;text-align:center;display:grid}
+.s-stats b{font-size:22px}.s-stats span{font-size:13px;color:var(--s-mut)}
+.s-tasks h2{font-size:21px;margin-bottom:12px}
+.s-add{display:flex;gap:8px;margin-bottom:12px}
+.s-add input{flex:1;min-width:0;font:inherit;border:1px solid var(--s-line);border-radius:12px;padding:10px 14px;min-height:44px;background:#fff;color:var(--s-ink)}
+.s-add input:focus,.s-btn:focus-visible,.s-mode:focus-visible,.s-check:focus-visible,.s-del:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.s-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.s-task{display:flex;align-items:center;gap:10px;border:1px solid var(--s-line);border-radius:14px;padding:8px 12px}
+.s-task.is-active{border-color:var(--s-acc);background:#f7f6ff}
+.s-text{flex:1;min-width:0;display:grid}.s-text small{color:var(--s-mut)}
+.is-done .s-text span{text-decoration:line-through;color:var(--s-mut)}
+.s-check{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--s-line);background:#fff;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.is-done .s-check{background:var(--s-acc);border-color:var(--s-acc)}
+.s-del{flex:none;width:44px;height:44px;border:0;background:none;color:var(--s-mut);font-size:26px;cursor:pointer;border-radius:12px}.s-del:hover{color:#c0262d;background:#fdecee}
+.s-empty,.s-note{color:var(--s-mut);font-size:14px;margin-top:10px}
+@media(min-width:800px){.s-root{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding-top:48px}.s-head,.s-stats{grid-column:1/-1}.s-timer{position:sticky;top:16px}}
+.s-task{flex-wrap:wrap}
+.s-text{flex:1 1 9em}
+.s-task .s-small{margin-inline-start:auto}
+@media(max-width:420px){.s-task{gap:6px;padding:8px}.s-timer,.s-tasks{padding:16px}}
