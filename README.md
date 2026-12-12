@@ -1,5 +1,7 @@
 # Study Planner — مخطط المذاكرة
 
+**Live demo:** https://mohamedashraf-web.github.io/study-planner/
+
 An Arabic-first focus timer and task list for studying. Pick a task, start a focus session, and the app tracks the sessions you finish today. Everything is saved in the browser, so a reload loses nothing.
 
 ![Screenshot](./screenshot.png)
